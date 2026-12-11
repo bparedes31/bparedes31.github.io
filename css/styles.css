@@ -1,0 +1,151 @@
+/* ===== Estils generals (tema fosc inspirat en God of War) ===== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #e8e8e8;
+  background-color: #121212;
+}
+main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { color: #c9a54a; font-size: 2.2rem; }
+h2 { color: #e0524d; border-bottom: 2px solid #b3201f; padding-bottom: .2rem; }
+a { color: #e0b95a; }
+
+/* ===== Capçalera i menú (Flexbox) ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1a1a1a;
+  border-bottom: 3px solid #b3201f;
+  padding: .8rem 1.5rem;
+}
+.logo { color: #fff; font-size: 1.4rem; font-weight: bold; margin: 0; text-transform: uppercase; }
+.logo span { color: #b3201f; }
+nav ul { display: flex; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+nav a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: .5rem 1rem;
+  border-radius: 4px;
+}
+nav a:hover, nav a:focus { background-color: #b3201f; outline: 2px solid #c9a54a; }
+nav a.actiu { background-color: #8f1a19; }
+
+/* ===== Portada ===== */
+.hero { background-color: #2a1414; border-left: 6px solid #b3201f; padding: 2rem; border-radius: 8px; }
+.boto {
+  display: inline-block;
+  background-color: #b3201f;
+  color: #fff;
+  border: none;
+  padding: .7rem 1.4rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boto:hover, .boto:focus { background-color: #c9a54a; color: #111; }
+
+/* ===== Targetes i layout amb columnes ===== */
+.targetes { display: flex; gap: 1rem; flex-wrap: wrap; }
+.targetes article {
+  flex: 1 1 250px;
+  background-color: #1e1e1e;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 1rem;
+}
+.targetes h3 { color: #c9a54a; margin-top: 0; }
+.contingut { display: flex; gap: 1.5rem; }
+.contingut section { flex: 3; }
+aside { flex: 1; background-color: #1e1e1e; border-left: 4px solid #c9a54a; padding: 1rem; height: fit-content; }
+
+/* ===== Galeria (Flexbox) ===== */
+.galeria { display: flex; flex-wrap: wrap; gap: 1rem; }
+.galeria figure {
+  position: relative;
+  flex: 1 1 30%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.galeria img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;          /* no deforma les imatges */
+  transition: transform .4s;
+}
+.galeria figure:hover img { transform: scale(1.1); }
+.galeria figcaption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background-color: rgba(179, 32, 31, .85);
+  color: #fff;
+  text-align: center;
+  padding: .5rem;
+  opacity: 0;
+  transition: opacity .4s;
+}
+.galeria figure:hover figcaption { opacity: 1; }
+
+/* ===== Taula ===== */
+.taula-contenidor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background-color: #1e1e1e; }
+caption { padding: .5rem; font-weight: bold; text-align: left; color: #c9a54a; }
+th, td { border: 1px solid #444; padding: .7rem; text-align: left; }
+thead th { background-color: #b3201f; color: #fff; }
+tbody tr:nth-child(even) { background-color: #262626; }
+tbody tr:hover { background-color: #4a1c1c; }
+
+/* ===== Formulari ===== */
+form { display: flex; flex-direction: column; gap: .5rem; max-width: 600px; }
+label { font-weight: bold; margin-top: .5rem; }
+input, textarea {
+  padding: .6rem;
+  border: 2px solid #666;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: #1e1e1e;
+  color: #fff;
+}
+input:focus, textarea:focus { border-color: #c9a54a; background-color: #2b2b2b; outline: none; }
+input:user-invalid, textarea:user-invalid { border-color: #e0524d; background-color: #3a1414; }
+input:user-valid, textarea:user-valid { border-color: #27ae60; }
+.obligatori { color: #e0524d; }
+#resultat { color: #4cd37b; font-weight: bold; }
+
+/* ===== Peu de pàgina ===== */
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: #1a1a1a;
+  border-top: 3px solid #b3201f;
+  color: #ccc;
+  padding: 1rem 1.5rem;
+  font-size: .9rem;
+}
+footer p { margin: 0; }
+
+/* ===== Responsive: tauletes (768px) ===== */
+@media (max-width: 768px) {
+  header { flex-direction: column; gap: .5rem; }       /* 1. capçalera en vertical */
+  h1 { font-size: 1.7rem; }                             /* 2. títols més petits */
+  .galeria figure { flex-basis: 45%; }                  /* 3. galeria a 2 columnes */
+  .contingut { flex-direction: column; }                /* 4. aside sota el contingut */
+}
+
+/* ===== Responsive: mòbils (480px) ===== */
+@media (max-width: 480px) {
+  nav ul { flex-direction: column; text-align: center; } /* menú vertical */
+  .galeria figure { flex-basis: 100%; }                  /* galeria a 1 columna */
+  .hero { padding: 1rem; }
+  th, td { padding: .4rem; font-size: .9rem; }           /* taula més compacta */
+  footer { flex-direction: column; text-align: center; }
+  .boto { width: 100%; }
+}

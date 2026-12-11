@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Web de fans sobre el videojoc God of War (2018), feta per Brandon Paredes">
+  <title>Contacte | God of War (2018)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Capçalera i menú de navegació (igual a totes les pàgines) -->
+  <header>
+    <p class="logo">God of War <span>(2018)</span></p>
+    <nav aria-label="Menú principal">
+      <ul>
+        <li><a href="index.html">Inici</a></li>
+        <li><a href="historia.html">Història</a></li>
+        <li><a href="personatges.html">Personatges</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="contacte.html" class="actiu" aria-current="page">Contacte</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Contacte</h1>
+    <p><strong>Nota:</strong> aquest formulari és demostratiu. La validació funciona al navegador, però l'enviament real no està configurat.</p>
+    <p>Els camps marcats amb <span class="obligatori">*</span> són obligatoris.</p>
+    <section>
+      <form id="formulari" action="#" method="post">
+        <label for="nom">Nom i cognoms <span class="obligatori">*</span></label>
+        <input type="text" id="nom" name="nom" placeholder="Ex: Anna Garcia Puig" required minlength="3" maxlength="60" pattern="[A-Za-zÀ-ÿ' ]{3,}" title="Només lletres i espais (mínim 3)">
+
+        <label for="email">Adreça electrònica <span class="obligatori">*</span></label>
+        <input type="email" id="email" name="email" placeholder="exemple@correu.com" required>
+
+        <label for="assumpte">Assumpte <span class="obligatori">*</span></label>
+        <input type="text" id="assumpte" name="assumpte" placeholder="Ex: La meva opinió del joc" required minlength="5" maxlength="80">
+
+        <label for="missatge">Missatge <span class="obligatori">*</span> (10-500 caràcters)</label>
+        <textarea id="missatge" name="missatge" rows="6" placeholder="Escriu aquí el teu missatge" required minlength="10" maxlength="500"></textarea>
+
+        <button type="submit" class="boto">Enviar</button>
+      </form>
+      <p id="resultat" role="status"></p>
+    </section>
+    <script src="js/script.js"></script>
+  </main>
+  <!-- Peu de pàgina -->
+  <footer>
+    <p>Web de fans amb finalitat educativa · Autor: Brandon Paredes · Mòdul M0373<br>
+    God of War és propietat de Sony Interactive Entertainment i Santa Monica Studio.</p>
+    <p><a href="https://github.com/bparedes31" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+</body>
+</html>
